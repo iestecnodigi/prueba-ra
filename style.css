@@ -1,0 +1,28 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#titulo {
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    z-index: 10;
+    text-shadow: 2px 2px 4px black;
+    pointer-events: none;
+}
+
+#titulo h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+#titulo p {
+    font-size: 15px;
+}

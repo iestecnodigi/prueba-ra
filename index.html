@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi proyecto de Realidad Aumentada</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <!-- AR.js -->
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body>
+
+    <div id="titulo">
+        <h1>Mi primera experiencia AR</h1>
+        <p>Enfoca el marcador Hiro con la cámara</p>
+    </div>
+
+    <a-scene
+        embedded
+        arjs="sourceType: webcam; debugUIEnabled: false;"
+        vr-mode-ui="enabled: false"
+        renderer="logarithmicDepthBuffer: true;">
+
+        <!-- Marcador Hiro -->
+        <a-marker preset="hiro">
+
+            <!-- Cubo 3D -->
+            <a-box
+                position="0 0.5 0"
+                material="color: #00ff88; opacity: 0.9;"
+                rotation="0 0 0"
+                animation="
+                    property: rotation;
+                    to: 0 360 0;
+                    loop: true;
+                    dur: 4000">
+            </a-box>
+
+            <!-- Texto -->
+            <a-text
+                value="¡Bienvenido a la RA!"
+                position="-1 1.5 0"
+                color="white"
+                align="center"
+                scale="1 1 1">
+            </a-text>
+
+        </a-marker>
+
+        <!-- Cámara -->
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+</body>
+</html>
